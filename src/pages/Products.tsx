@@ -35,7 +35,7 @@ export default function Products() {
 
   return (
     <>
-      <PageHero image="/images/stock/products-hero.jpg" crumb="Ürünler" eyebrow="Ürün Kataloğu" title={<>600+ ürün çeşidi,<br /><span className="o">tek üretici.</span></>}>
+      <PageHero image="images/stock/products-hero.jpg" crumb="Ürünler" eyebrow="Ürün Kataloğu" title={<>1.000+ ürün çeşidi,<br /><span className="o">tek üretici.</span></>}>
         <label className="searchbar">
           <Search width={18} height={18} />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ürün adı veya kategori ara…" aria-label="Ürün ara" />

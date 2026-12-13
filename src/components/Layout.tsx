@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { FanMark } from './Fan';
+import { asset } from '../utils/asset';
 import { ArrowRight, Close, Menu } from './Icons';
 import { company, contact } from '../data/company';
 import { productCategories } from '../data/products';
@@ -8,17 +9,22 @@ import { productCategories } from '../data/products';
 const NAV = [
   { to: '/', label: 'Ana Sayfa', end: true },
   { to: '/hakkimizda', label: 'Hakkımızda' },
+  { to: '/ekibimiz', label: 'Ekibimiz' },
   { to: '/urunler', label: 'Ürünler' },
   { to: '/#uygulama-alanlari', label: 'Uygulama Alanları', hash: true },
-  { to: company.referencesPdfUrl, label: 'Referanslar', external: true },
+  { to: asset(company.referencesPdfUrl), label: 'Referanslar', external: true },
   { to: '/iletisim', label: 'İletişim' },
 ];
 
-export function Logo() {
+export function Logo({ full = false }: { full?: boolean }) {
   return (
-    <Link to="/" className="logo" aria-label="Fanexfan ana sayfa">
-      <FanMark />
-      <span>FANEX<b>FAN</b></span>
+    <Link to="/" className={`logo${full ? ' logo-full' : ''}`} aria-label="Fanexfan ana sayfa">
+      <FanMark color="#e26216" />
+      <img
+        className="logo-img"
+        src={asset(full ? 'images/brand/logo-full.png' : 'images/brand/logo.png')}
+        alt="Fanexfan"
+      />
     </Link>
   );
 }
@@ -74,7 +80,7 @@ function Footer() {
       <div className="wrap">
         <div className="grid">
           <div>
-            <Logo />
+            <Logo full />
             <p style={{ marginTop: 20, maxWidth: 320 }}>
               {company.legalName} {company.foundedYear}'den bu yana endüstriyel havalandırma ve fan sistemleri üretiyor.
             </p>
@@ -86,9 +92,10 @@ function Footer() {
             <h5>Kurumsal</h5>
             <ul>
               <li><Link to="/hakkimizda">Hakkımızda</Link></li>
+              <li><Link to="/ekibimiz">Ekibimiz</Link></li>
               <li><Link to="/hakkimizda#tarihce">Tarihçemiz</Link></li>
               <li><Link to="/hakkimizda#faaliyet-haritasi">Faaliyet Haritamız</Link></li>
-              <li><a href={company.referencesPdfUrl} target="_blank" rel="noreferrer">Referanslar (PDF)</a></li>
+              <li><a href={asset(company.referencesPdfUrl)} target="_blank" rel="noreferrer">Referanslar (PDF)</a></li>
             </ul>
           </div>
           <div>
@@ -117,17 +124,25 @@ function Footer() {
 }
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
-    if (hash) {
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    // Bölüm veriler yüklendikten sonra oluşuyor; hazır olana kadar kısa aralıklarla dene.
+    let tries = 0;
+    const timer = window.setInterval(() => {
       const el = document.getElementById(hash.slice(1));
       if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 50);
-        return;
+        window.clearInterval(timer);
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (++tries > 40) {
+        window.clearInterval(timer);
       }
-    }
-    window.scrollTo(0, 0);
-  }, [pathname, hash]);
+    }, 50);
+    return () => window.clearInterval(timer);
+  }, [pathname, hash, key]);
   return null;
 }
 

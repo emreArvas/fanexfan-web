@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowRight, Check, Clock, Mail, Phone, Pin } from '../components/Icons';
+import { ArrowRight, Check, Clock, Mail, Phone, Pin, WhatsApp } from '../components/Icons';
 import { FanMark } from '../components/Fan';
 import { PageHero } from '../components/sections';
 import { useApi, usePageTitle } from '../hooks';
 import { getContact, getProductCategories, sendContactRequest } from '../services/api';
 import type { ContactRequest } from '../types';
+import { asset } from '../utils/asset';
 
 type Errors = Partial<Record<keyof ContactRequest, string>>;
 const emailOk = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
@@ -47,7 +48,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero image="/images/stock/contact-hero.jpg" crumb="İletişim" eyebrow="İletişim" title={<>Projenizi <span className="o">konuşalım.</span></>}>
+      <PageHero image="images/stock/contact-hero.jpg" crumb="İletişim" eyebrow="İletişim" title={<>Projenizi <span className="o">konuşalım.</span></>}>
         <p className="lead" style={{ maxWidth: 600 }}>Teklif, teknik destek veya bayilik talepleriniz için ekibimiz size en kısa sürede dönüş yapar.</p>
       </PageHero>
 
@@ -58,6 +59,7 @@ export default function Contact() {
               <div className="cinfo">
                 <div className="ci"><span className="ico"><Pin /></span><div><h4>Merkez & Fabrika</h4><p>{contact.companyName}<br />{contact.addressLines.join(' ')}</p></div></div>
                 <a className="ci" href={contact.phoneHref}><span className="ico"><Phone /></span><div><h4>Telefon</h4><p>{contact.phone}</p></div></a>
+                <a className="ci wa" href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp ile yazın"><span className="ico"><WhatsApp /></span><div><h4>WhatsApp</h4><p>{contact.whatsapp}</p><small className="wa-cta">Sohbeti başlatın ↗</small></div></a>
                 <a className="ci" href={`mailto:${contact.email}`}><span className="ico"><Mail /></span><div><h4>E-posta</h4><p>{contact.email}</p></div></a>
                 {contact.workingHours && (
                   <div className="ci"><span className="ico"><Clock /></span><div><h4>Çalışma Saatleri</h4><p>{contact.workingHours}</p></div></div>
@@ -106,6 +108,7 @@ export default function Contact() {
           </div>
 
           {contact && (
+            <div className="mapbox">
             <a className="mapwrap" href={contact.mapUrl} target="_blank" rel="noreferrer" aria-label="Haritada aç">
               <MapArt />
               <div className="pulse" />
@@ -114,6 +117,15 @@ export default function Contact() {
                 <div className="card">Fanexfan Fabrika<small>Beylikdüzü OSB, İstanbul · Haritada aç ↗</small></div>
               </div>
             </a>
+            <div className="qr-card">
+              <img src={asset('images/qr-konum.svg')} alt="Fabrika konumu için QR kod" width={112} height={112} />
+              <div>
+                <b>Konumu telefonunuza alın</b>
+                <span>Kameranızla okutun, fabrikamızın yeri Google Haritalar'da açılsın.</span>
+                <a href={contact.mapUrl} target="_blank" rel="noreferrer">Yol tarifi al ↗</a>
+              </div>
+            </div>
+            </div>
           )}
           <div style={{ height: 120 }} />
         </div>

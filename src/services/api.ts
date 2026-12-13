@@ -7,6 +7,7 @@
 // Beklenen uç noktalar her fonksiyonun yanında yazılıdır.
 
 import { productCategories } from '../data/products';
+import { teamGroups, teamMembers } from '../data/team';
 import { applicationAreas, company, contact, headlineStats, timeline } from '../data/company';
 import type {
   ApplicationArea,
@@ -15,6 +16,8 @@ import type {
   ContactRequest,
   ProductCategory,
   Stat,
+  TeamGroup,
+  TeamMember,
   TimelineItem,
 } from '../types';
 
@@ -49,6 +52,12 @@ export const getTimeline = (): Promise<TimelineItem[]> => get('/api/company/time
 /** GET /api/application-areas */
 export const getApplicationAreas = (): Promise<ApplicationArea[]> =>
   get('/api/application-areas', applicationAreas);
+
+/** GET /api/team */
+export const getTeam = (): Promise<TeamMember[]> => get('/api/team', teamMembers);
+
+/** GET /api/team/groups */
+export const getTeamGroups = (): Promise<TeamGroup[]> => get('/api/team/groups', teamGroups);
 
 /** GET /api/contact */
 export const getContact = (): Promise<ContactInfo> => get('/api/contact', contact);

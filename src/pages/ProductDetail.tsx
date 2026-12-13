@@ -5,6 +5,8 @@ import { Eyebrow } from '../components/ui';
 import { useApi, usePageTitle } from '../hooks';
 import { getProductCategories, getProductCategory } from '../services/api';
 import NotFound from './NotFound';
+import { applicationAreas } from '../data/company';
+import { asset } from '../utils/asset';
 
 export default function ProductDetail() {
   const { slug = '' } = useParams();
@@ -16,6 +18,8 @@ export default function ProductDetail() {
   if (!p) return <NotFound />;
 
   const Icon = productLineIcons[p.slug];
+  // Uygulama Alanları bölümüyle aynı eşleşme: bu ürünün kullanıldığı alanlar
+  const areas = applicationAreas.filter((a) => a.productSlugs.includes(p.slug));
   const others = all?.filter((o) => o.slug !== p.slug).slice(0, 4) ?? [];
 
   return (
@@ -24,7 +28,7 @@ export default function ProductDetail() {
         <div className="wrap">
           <div className="crumb"><Link to="/">Ana Sayfa</Link> / <Link to="/urunler">Ürünler</Link> / {p.name}</div>
           <div className="pd-grid">
-            <div className="pd-img">{p.image ? <img src={p.image} alt={p.name} /> : Icon ? <Icon className="line-icon" /> : null}</div>
+            <div className="pd-img">{p.image ? <img src={asset(p.image)} alt={p.name} /> : Icon ? <Icon className="line-icon" /> : null}</div>
             <div>
               <Eyebrow>Ürün Grubu</Eyebrow>
               <h1>{p.name}</h1>
@@ -32,7 +36,11 @@ export default function ProductDetail() {
               <h4>Öne çıkan özellikler</h4>
               <ul className="checks">{p.features.map((f) => (<li key={f}><Check width={18} height={18} />{f}</li>))}</ul>
               <h4>Kullanım alanları</h4>
-              <div className="tags">{p.applications.map((a) => (<span key={a}>{a}</span>))}</div>
+              <div className="tags">
+                {areas.length > 0
+                  ? areas.map((a) => (<Link key={a.id} to="/#uygulama-alanlari">{a.title}</Link>))
+                  : p.applications.map((a) => (<span key={a}>{a}</span>))}
+              </div>
               <div className="ctas">
                 <Link to={`/iletisim?urun=${p.slug}`} className="btn btn-o">Bu ürün için teklif al <ArrowRight /></Link>
                 <a className="btn btn-g" href="https://fanexfan.proselector.net/" target="_blank" rel="noreferrer">Teknik seçim aracı</a>

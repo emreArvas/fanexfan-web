@@ -6,7 +6,7 @@ import type { ProductCategory } from '../types';
 export const productCategories: ProductCategory[] = [
   {
     id: 1, slug: 'hucreli', name: 'Hücreli Fanlar', shortName: 'Hücreli', legacyFilter: 'hucreli',
-    image: '/images/products/hucreli.jpg',
+    image: 'images/products/hucreli.jpg',
     summary: 'Akustik izolasyonlu kabin içinde radyal fan; sessiz ve kompakt egzoz çözümü.',
     description: 'Hücreli fanlar, radyal fanın ses yalıtımlı bir kabin içine yerleştirildiği kompakt egzoz üniteleridir. Düşük ses seviyesi gereken mutfak, otopark ve ticari alan egzozlarında tercih edilir.',
     features: ['Akustik izolasyonlu kabin', 'Kolay servis için sökülebilir paneller', 'İç ve dış ortam montajına uygun seçenekler'],
@@ -14,7 +14,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     id: 2, slug: 'santral', name: 'Klima Santralleri', shortName: 'Santraller', legacyFilter: 'santral',
-    image: '/images/products/klima.jpg',
+    image: 'images/products/klima.jpg',
     summary: 'Isıtma, soğutma, filtrasyon ve nemlendirmeyi tek ünitede toplayan modüler santraller.',
     description: 'Klima santralleri; taze hava, filtrasyon, ısıtma, soğutma ve nem kontrolünü tek gövdede birleştiren modüler sistemlerdir. Projeye göre farklı modül kombinasyonlarıyla üretilir.',
     features: ['Modüler gövde yapısı', 'Projeye özel konfigürasyon', 'Isı geri kazanım modülü seçeneği'],
@@ -22,7 +22,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     id: 3, slug: 'radyal', name: 'Radyal Salyangoz Fanlar', shortName: 'Radyal', legacyFilter: 'radyal',
-    image: '/images/products/radyal.jpg',
+    image: 'images/products/radyal.jpg',
     summary: 'Yüksek basınç gerektiren endüstriyel hatlar için salyangoz gövdeli fanlar.',
     description: 'Radyal (santrifüj) salyangoz fanlar, yüksek statik basınç gerektiren kanal sistemleri ve proses hatlarında kullanılır. Farklı çıkış yönü ve pervane tipleriyle üretilir.',
     features: ['Yüksek statik basınç', 'Farklı çıkış yönü seçenekleri', 'Endüstriyel proseslere uygun yapı'],
@@ -30,7 +30,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     id: 4, slug: 'duman', name: 'Duman Tahliye Fanları', shortName: 'Duman Tahliye', legacyFilter: 'duman',
-    image: '/images/products/duman.jpg',
+    image: 'images/products/duman.jpg',
     summary: 'Yangın anında yüksek sıcaklıkta çalışan duman egzoz fanları.',
     description: 'Duman tahliye fanları, yangın anında kaçış yollarının dumandan arındırılması için yüksek sıcaklıkta çalışacak şekilde tasarlanır.',
     features: ['Yüksek sıcaklık dayanımı', 'Aksiyel ve radyal tip seçenekleri', 'Bina otomasyonuna entegrasyon'],
@@ -38,7 +38,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     id: 5, slug: 'isi', name: 'Isı Geri Kazanım Cihazları', shortName: 'Isı Geri Kazanım', legacyFilter: 'isi',
-    image: '/images/products/isi.jpg',
+    image: 'images/products/isi.jpg',
     summary: 'Egzoz havasındaki enerjiyi geri kazanarak işletme maliyetini düşürür.',
     description: 'Isı geri kazanım cihazları, egzoz edilen havanın enerjisini taze havaya aktararak ısıtma ve soğutma yükünü azaltır.',
     features: ['Enerji tasarrufu', 'Kompakt gövde', 'Filtreli taze hava beslemesi'],
@@ -46,7 +46,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     id: 6, slug: 'kanal', name: 'Kanal Fanları', shortName: 'Kanal', legacyFilter: 'kanal',
-    image: '/images/products/kanal.jpg',
+    image: 'images/products/kanal.jpg',
     summary: 'Kanal hattına doğrudan monte edilen yuvarlak ve kare kanal fanları.',
     description: 'Kanal fanları, havalandırma kanalı üzerine doğrudan monte edilerek kompakt ve sessiz hava transferi sağlar.',
     features: ['Yuvarlak ve kare kanal tipleri', 'Kolay montaj', 'Sessiz çalışma'],
@@ -54,7 +54,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     id: 7, slug: 'cati', name: 'Çatı Fanları', shortName: 'Çatı', legacyFilter: 'cati',
-    image: '/images/products/cati.jpg',
+    image: 'images/products/cati.jpg',
     summary: 'Çatıya monte, hava şartlarına dayanıklı yatay/dikey atışlı fanlar.',
     description: 'Çatı fanları, bina çatısına monte edilerek iç ortam havasını dışarı atar. Yatay ve dikey atışlı modelleri vardır.',
     features: ['Hava şartlarına dayanıklı gövde', 'Yatay ve dikey atış', 'Kolay bakım'],
@@ -62,7 +62,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     id: 8, slug: 'aksiyel', name: 'Aksiyel Fanlar', shortName: 'Aksiyel', legacyFilter: 'aksiyel',
-    image: '/images/products/aksiyel.jpg',
+    image: 'images/products/aksiyel.jpg',
     summary: 'Yüksek debi, düşük basınç uygulamaları için duvar ve boru tipi fanlar.',
     description: 'Aksiyel fanlar, yüksek hava debisi gereken ve basınç kaybının düşük olduğu uygulamalarda kullanılır. Duvar tipi ve boru tipi modelleri vardır.',
     features: ['Yüksek hava debisi', 'Duvar ve boru tipi', 'Farklı çap seçenekleri'],
@@ -70,7 +70,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     id: 9, slug: 'vantilator', name: 'Vantilatörler', shortName: 'Vantilatör', legacyFilter: 'vantilator',
-    image: '/images/products/vantilator.jpg',
+    image: 'images/products/vantilator.jpg',
     summary: 'Endüstriyel ve ticari alanlar için ayaklı, duvar tipi vantilatörler.',
     description: 'Endüstriyel vantilatörler, geniş alanlarda hava sirkülasyonu ve serinletme için kullanılır.',
     features: ['Ayaklı ve duvar tipi', 'Geniş alan sirkülasyonu', 'Dayanıklı metal gövde'],
@@ -78,7 +78,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     id: 10, slug: 'jet', name: 'Jet Fanlar', shortName: 'Jet', legacyFilter: 'jet',
-    image: '/images/products/jet.jpg',
+    image: 'images/products/jet.jpg',
     summary: 'Otopark ve tünellerde CO tahliyesi ve duman kontrolü için jet fanlar.',
     description: 'Jet fanlar, kanalsız otopark ve tünel havalandırmasında havayı tahliye noktalarına yönlendirerek CO ve duman kontrolü sağlar.',
     features: ['Kanalsız havalandırma', 'Düşük montaj yüksekliği', 'Duman kontrol senaryolarına uygun'],

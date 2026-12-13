@@ -3,6 +3,7 @@ import { CtaSection, PageHero, QuoteBand, WorldMapSection } from '../components/
 import { Eyebrow, Reveal, StatsBar } from '../components/ui';
 import { useApi, usePageTitle } from '../hooks';
 import { getCompany, getStats, getTimeline } from '../services/api';
+import { asset } from '../utils/asset';
 
 export default function About() {
   usePageTitle('Hakkımızda');
@@ -13,7 +14,7 @@ export default function About() {
   return (
     <>
       <PageHero
-        image="/images/stock/about-hero.jpg"
+        image="images/stock/about-hero.jpg"
         crumb="Hakkımızda"
         eyebrow="Kurumsal"
         title={<>Yarım asırlık güç,<br /><span className="o">global</span> havalandırma çözümleri.</>}
@@ -56,7 +57,7 @@ export default function About() {
           <div className="vt">
             {timeline?.map((t, i, arr) => (
               <Reveal key={t.year} className={`vrow ${i % 2 ? 'r' : 'l'} ${i === arr.length - 1 ? 'now' : ''}`}>
-                <div className="card"><b>{t.year}</b><p>{t.text}</p></div>
+                <div className="card"><b>{t.year}</b>{t.title && <h4>{t.title}</h4>}<p>{t.text}</p></div>
                 <div className="dot" />
               </Reveal>
             ))}
@@ -71,7 +72,7 @@ export default function About() {
           <div className="grid">
             <Reveal className="fbox">
               {/* TODO: Gerçek fabrika fotoğrafı veya drone videosu ile değiştirin */}
-              <img className="kb" src="/images/company/tesis-gecici.jpg" alt="Üretim ve depo alanı" loading="lazy" />
+              <img className="kb" src={asset('images/company/tesis-gecici.jpg')} alt="Üretim ve depo alanı" loading="lazy" />
               <div className="phshade" />
             </Reveal>
             <Reveal delay={120}>

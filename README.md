@@ -70,6 +70,7 @@ Tipler `src/types/index.ts` içindedir. Şu an iletişim formu doğrulama yapar 
 
 - Ürün ve uygulama alanı fotoğrafları: mevcut fanexfan.com sitesinden.
 - Stok fotoğraflar: Pexels (Pexels Lisansı, ücretsiz ticari kullanım). Kaynaklar:
+  apps/horeca 21661595, apps/sera 2886937, apps/merdiven 4230833, apps/cati 7396978,
   hero-blades 25285744, video-poster 15817655, story-fan 1374448, band-grille 36285830,
   apps/endustriyel 32032996, cta-turbine 16160818, about-hero 19716542, products-hero 39835128,
   contact-hero 37913513 (`https://www.pexels.com/photo/<numara>/`).
@@ -78,3 +79,11 @@ Tipler `src/types/index.ts` içindedir. Şu an iletişim formu doğrulama yapar 
 
 `npm run build` ile oluşan `dist/` klasörü herhangi bir statik barındırmaya yüklenebilir.
 React Router kullanıldığı için sunucunun bilinmeyen adresleri `index.html`'e yönlendirmesi gerekir (Netlify/Vercel'de otomatik, IIS'te URL Rewrite kuralı).
+
+## Önizleme derlemesi (alt klasör / dosya barındırma)
+
+Sunucuda yönlendirme kuralı ayarlayamıyorsanız adresleri `#/urunler` biçiminde kullanan bir derleme alabilirsiniz:
+
+```bash
+VITE_ROUTER=hash npx vite build --base ./
+```

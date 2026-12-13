@@ -1,6 +1,7 @@
 import type { CSSProperties, ElementType, ReactNode } from 'react';
 import { useCountUp, useInView, useParallax } from '../hooks';
 import type { Stat } from '../types';
+import { asset } from '../utils/asset';
 
 /** Ekrana girince yumuşakça beliren sarmalayıcı */
 export function Reveal({ children, delay = 0, as: Tag = 'div', className = '', style }: {
@@ -45,7 +46,7 @@ export function ParallaxImage({ src, alt = '', speed = 0.2, className = '' }: { 
   const { ref, offset } = useParallax<HTMLDivElement>(speed);
   return (
     <div ref={ref} className={`parallax ${className}`} aria-hidden={alt ? undefined : true}>
-      <img src={src} alt={alt} style={{ transform: `translate3d(0, ${offset}px, 0) scale(1.15)` }} loading="lazy" />
+      <img src={asset(src)} alt={alt} style={{ transform: `translate3d(0, ${offset}px, 0) scale(1.15)` }} loading="lazy" />
     </div>
   );
 }

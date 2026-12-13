@@ -40,6 +40,7 @@ export interface Stat {
 
 export interface TimelineItem {
   year: number;
+  title?: string;
   text: string;
 }
 
@@ -48,6 +49,10 @@ export interface ApplicationArea {
   title: string;
   description: string;
   image: string;
+  /** Dosyadaki "Categories by applications" karşılıkları (EN) */
+  tags?: string[];
+  /** Bu alanda kullanılan ürün gruplarının slug'ları (src/data/products.ts ile aynı) */
+  productSlugs: string[];
 }
 
 export interface CompanyInfo {
@@ -76,6 +81,8 @@ export interface ContactInfo {
   phone: string;
   phoneHref: string;
   email: string;
+  whatsapp: string;
+  whatsappHref: string;
   /** Doğrulanmadı: mevcut sitede çalışma saati yok */
   workingHours?: string;
   mapUrl: string;
@@ -90,4 +97,23 @@ export interface ContactRequest {
   country?: string;
   productSlug?: string;
   message: string;
+}
+
+export type TeamGroupKey = 'yonetim' | 'teknik' | 'yurtici' | 'ihracat';
+
+export interface TeamMember {
+  id: number;
+  name: string;
+  /** Türkçe unvan */
+  title: string;
+  /** İngilizce unvan (EN sürüm için) */
+  titleEn: string;
+  group: TeamGroupKey;
+  photo: string;
+}
+
+export interface TeamGroup {
+  key: TeamGroupKey;
+  name: string;
+  description: string;
 }

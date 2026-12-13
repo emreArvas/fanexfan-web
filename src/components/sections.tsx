@@ -5,7 +5,9 @@ import { FanMark, FlowLines } from './Fan';
 import { ArrowRight, Close, Play, productLineIcons } from './Icons';
 import { Eyebrow, ParallaxImage, Reveal } from './ui';
 import { contact } from '../data/company';
+import { productCategories } from '../data/products';
 import type { ApplicationArea, ProductCategory } from '../types';
+import { asset } from '../utils/asset';
 
 /** İç sayfaların fotoğraflı üst alanı */
 export function PageHero({ image, crumb, eyebrow, title, children }: {
@@ -13,7 +15,7 @@ export function PageHero({ image, crumb, eyebrow, title, children }: {
 }) {
   return (
     <section className="phero photo">
-      <div className="hbg"><img src={image} alt="" /></div>
+      <div className="hbg"><img src={asset(image)} alt="" /></div>
       <div className="hshade" />
       <FlowLines h={600} />
       <div className="wrap phero-inner">
@@ -32,7 +34,7 @@ export function ProductCard({ p, index, variant = '' }: { p: ProductCategory; in
     <Link to={`/urunler/${p.slug}`} className={`pc ${variant}`}>
       <div className="img">
         <span className="no">{String(index + 1).padStart(2, '0')}</span>
-        {p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : Icon ? <Icon className="line-icon" /> : null}
+        {p.image ? <img src={asset(p.image)} alt={p.name} loading="lazy" /> : Icon ? <Icon className="line-icon" /> : null}
       </div>
       <div className="bd">
         <h3>{p.name}</h3>
@@ -84,10 +86,15 @@ export function ApplicationsSection({ areas }: { areas: ApplicationArea[] }) {
         <div className="agrid">
           {areas.map((a, i) => (
             <Reveal key={a.id} className="ac" delay={i * 80}>
-              <img className="art" src={a.image} alt="" loading="lazy" />
+              <img className="art" src={asset(a.image)} alt="" loading="lazy" />
               <span className="n">{String(i + 1).padStart(2, '0')}</span>
               <h4>{a.title}</h4>
               <p>{a.description}</p>
+              <div className="ac-tags">
+                {a.productSlugs.map((s) => productCategories.find((pc) => pc.slug === s)).filter((pc) => pc !== undefined).map((pc) => (
+                  <Link key={pc.slug} to={`/urunler/${pc.slug}`}>{pc.name}</Link>
+                ))}
+              </div>
             </Reveal>
           ))}
         </div>
@@ -99,7 +106,7 @@ export function ApplicationsSection({ areas }: { areas: ApplicationArea[] }) {
 export function QuoteBand() {
   return (
     <section className="band">
-      <ParallaxImage src="/images/stock/band-grille.jpg" speed={0.18} />
+      <ParallaxImage src={asset('images/stock/band-grille.jpg')} speed={0.18} />
       <div className="bshade" />
       <div className="wrap">
         <Reveal>
@@ -121,7 +128,7 @@ export function CtaSection() {
     <section className="cta">
       <div className="wrap">
         <Reveal className="box">
-          <img className="ctabg" src="/images/stock/cta-turbine.jpg" alt="" loading="lazy" />
+          <img className="ctabg" src={asset('images/stock/cta-turbine.jpg')} alt="" loading="lazy" />
           <div className="bgfan"><FanMark color="#111" className="" /></div>
           <div>
             <h2>Projeniz için doğru fanı birlikte seçelim.</h2>
@@ -157,7 +164,7 @@ export function VideoModal({ open, onClose, src }: { open: boolean; onClose: () 
         {src ? (
           <video src={src} controls autoPlay playsInline />
         ) : (
-          <div className="video-soon">
+          <div className="video-soon" style={{ background: `center/cover url(${asset('images/stock/video-poster.jpg')})` }}>
             <Play width={40} height={40} />
             <h3>Tanıtım filmi yakında</h3>
             <p>Fabrikamızı ve üretim sürecimizi anlatan film hazırlanıyor.</p>
